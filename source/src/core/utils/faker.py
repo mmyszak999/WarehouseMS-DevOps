@@ -1,7 +1,7 @@
 import random
 from decimal import Decimal
 
-from faker import Faker
+from src.core.utils.faker import Faker
 from faker.providers import address, date_time, internet, lorem, misc, person
 from faker_commerce import Provider as commerce_provider
 

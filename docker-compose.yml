@@ -1,48 +1,36 @@
-version: '3.9'
-
-services: 
+services:
   db:
     image: postgres:14.3
     container_name: fastapi_db
     env_file:
-      - .env
+      - ./source/.env
     restart: always
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./docker/postgres:/docker-entrypoint-initdb.d
-  
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
   web:
     build:
-      context: .
-      dockerfile: ./docker/python/Dockerfile
+      context: ./source
+      dockerfile: docker/python/Dockerfile
     container_name: fastapi_backend
     restart: always
-    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload --workers 5
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
     env_file:
-      - .env
+      - ./source/.env
     ports:
       - "8000:8000"
-    volumes: 
-      - .:/code
-    depends_on:
-      - db
-  
-  frontend:
-    build:
-      context: .
-      dockerfile: ./docker/frontend/Dockerfile
-    restart: always
-    container_name: fastapi_frontend
-    ports:
-      - "3000:3000"
-    environment:
-      CHOKIDAR_USEPOLLING: "true"
-    env_file:
-      - .env
     volumes:
-      - ./frontend:/frontend-code
+      - ./source:/code
     depends_on:
-      - web
+      db:
+        condition: service_healthy
 
 volumes:
   postgres_data:
