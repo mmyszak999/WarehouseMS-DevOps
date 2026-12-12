@@ -1,0 +1,40 @@
+name: FastAPI CI
+
+on:
+  pull_request:
+    branches:
+      - week2_practice
+    paths:
+      - "source/**"
+      - ".github/workflows/build-and-publish.yml"
+
+  push:
+    branches:
+      - week2_practice
+    paths:
+      - "source/**"
+      - ".github/workflows/build-and-publish.yml"
+
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate Docker build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./source
+          file: ./source/docker/python/Dockerfile
+          push: false
