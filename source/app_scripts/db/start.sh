@@ -1,11 +1,12 @@
 
 #!/usr/bin/env sh
 
-DB_HOST="${DB_HOST:-db}"
+DB_HOST="${DB_HOST:-postgres}"
 DB_PORT="${DB_PORT:-5432}"
 DB_WAIT_TIMEOUT="${DB_WAIT_TIMEOUT:-60}"
 
 echo "Waiting for PostgreSQL at ${DB_HOST}:${DB_PORT}..."
+
 
 elapsed=0
 
