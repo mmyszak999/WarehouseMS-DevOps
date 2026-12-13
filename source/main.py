@@ -78,7 +78,7 @@ from src.core.exceptions import (
 from src.database.db_connection import Base
 
 app = FastAPI(
-    title="WarehouseMS", description="Warehouse Management System", version="1.1"
+    title="WarehouseMS", description="Warehouse Management System", version="1.0"
 )
 
 origins = [
